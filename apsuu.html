@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Apsara ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffb6c9, #ffdde8, #ff9eb5);
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+.container {
+    text-align: center;
+    width: 100%;
+    max-width: 600px;
+}
+
+h1 {
+    color: #a50035;
+    margin-bottom: 25px;
+    font-size: 32px;
+}
+
+.subtitle {
+    color: #9e1744;
+    margin-bottom: 35px;
+    font-size: 18px;
+}
+
+.envelope {
+    width: 300px;
+    height: 200px;
+    background: #e63961;
+    margin: auto;
+    position: relative;
+    cursor: pointer;
+    border-radius: 8px;
+    box-shadow: 0 15px 35px #9e174455;
+    transition: 0.5s;
+}
+
+.envelope:hover {
+    transform: translateY(-8px);
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 110px solid #ff6b88;
+    transform-origin: top;
+    transition: transform 0.8s;
+    z-index: 3;
+}
+
+.envelope::after {
+    content: "❤️";
+    position: absolute;
+    top: 90px;
+    left: 130px;
+    font-size: 40px;
+    z-index: 4;
+}
+
+.envelope-text {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.hint {
+    color: #9e1744;
+    margin-top: 25px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: 0.5; }
+}
+
+.message {
+    display: none;
+    background: #fff8fa;
+    padding: 35px 25px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px #a5003540;
+    animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.rose {
+    font-size: 110px;
+    animation: bloom 2s infinite alternate;
+    margin: 15px;
+}
+
+@keyframes bloom {
+    from { transform: scale(0.9) rotate(-5deg); }
+    to { transform: scale(1.15) rotate(5deg); }
+}
+
+.message h2 {
+    color: #d4144e;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.message p {
+    color: #713044;
+    font-size: 19px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.date-question {
+    margin-top: 25px;
+    padding: 22px;
+    background: #ffe1eb;
+    border-radius: 18px;
+}
+
+.date-question h3 {
+    color: #b00042;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+button {
+    border: none;
+    padding: 13px 28px;
+    margin: 10px;
+    border-radius: 30px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.yes {
+    background: #e63961;
+    color: white;
+}
+
+.yes:hover {
+    background: #b90042;
+    transform: scale(1.1);
+}
+
+.later {
+    background: #ffd0df;
+    color: #9e1744;
+}
+
+.response {
+    display: none;
+    color: #c00048;
+    font-size: 21px;
+    margin-top: 20px;
+    font-weight: bold;
+    animation: appear 0.5s ease;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    animation: float 5s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 400px) {
+    .envelope {
+        width: 260px;
+        height: 175px;
+    }
+
+    .envelope::before {
+        border-left-width: 130px;
+        border-right-width: 130px;
+        border-top-width: 95px;
+    }
+
+    .envelope::after {
+        left: 110px;
+        top: 78px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>A Little Surprise For You 💗</h1>
+
+    <p class="subtitle">
+        Someone special has a message for you... 🥺
+    </p>
+
+    <div class="envelope" id="envelope" onclick="openLetter()">
+        <div class="envelope-text">For My Apsara 💌</div>
+    </div>
+
+    <p class="hint" id="hint">
+        Tap the envelope to open it ❤️
+    </p>
+
+    <div class="message" id="message">
+
+        <h2>For My Beautiful Apsara 💕</h2>
+
+        <div class="rose">🌹</div>
+
+        <p>
+            This little rose is for you, because you deserve
+            all the beautiful things in this world. ❤️
+        </p>
+
+        <p>
+            I just want you to know that
+            <strong>I LOVE YOU SO MUCH, APSARA!</strong> 🥹❤️
+        </p>
+
+        <p>
+            You make my ordinary days feel special.
+            Your smile means more to me than words can explain.
+            I feel lucky to have you in my life. 💗🫶
+        </p>
+
+        <p>
+            If I could give you one thing in this world,
+            I would give you the ability to see yourself
+            through my eyes. Then you would understand
+            how special you are to me. 🦋
+        </p>
+
+        <div class="date-question">
+
+            <h3>One Little Question... 🥺</h3>
+
+            <p>
+                Would you do me the honour of going on a
+                lovely date with me? 🌷❤️
+            </p>
+
+            <button class="yes" onclick="sayYes()">
+                Yes, I'd love to! 💖
+            </button>
+
+            <button class="later" onclick="sayLater()">
+                Let me think 🥰
+            </button>
+
+            <div class="response" id="response"></div>
+
+        </div>
+
+        <p style="margin-top:25px;">
+            Sending you endless love ❤️🌹
+        </p>
+
+    </div>
+</div>
+
+<script>
+
+function openLetter() {
+
+    const envelope = document.getElementById("envelope");
+    const message = document.getElementById("message");
+    const hint = document.getElementById("hint");
+
+    envelope.style.pointerEvents = "none";
+    hint.style.display = "none";
+
+    envelope.style.transform = "scale(1.1)";
+
+    setTimeout(() => {
+        envelope.style.display = "none";
+        document.querySelector(".subtitle").style.display = "none";
+        message.style.display = "block";
+    }, 700);
+}
+
+
+// INFINITE ROMANTIC MESSAGES
+
+let messageIndex = 0;
+
+const cuteMessages = [
+
+    "Hehe, take your time, Apsara! 🥺❤️",
+
+    "Are you sure? A date with me might be magical! 🌹✨",
+
+    "I'll bring you flowers and my biggest smile! 💐🥰",
+
+    "One little date? Pretty please? 🥹💕",
+
+    "My heart is still waiting for your YES! ❤️",
+
+    "Imagine us having a lovely time together! 🌷💗",
+
+    "I'll make sure it's a beautiful memory for us! 🦋❤️",
+
+    "A little coffee, a little conversation, and you? ☕💞",
+
+    "You're worth waiting for, my Apsara! 🥺🌹",
+
+    "Okay, one more time... Will you go on a date with me? 💖"
+];
+
+function sayLater() {
+
+    const response = document.getElementById("response");
+
+    response.style.display = "block";
+
+    response.innerHTML = cuteMessages[messageIndex];
+
+    messageIndex = (messageIndex + 1) % cuteMessages.length;
+
+}
+
+
+// YES BUTTON
+
+function sayYes() {
+
+    const response = document.getElementById("response");
+
+    response.style.display = "block";
+
+    response.innerHTML =
+        "YAYYYYY! 🥹❤️ IT'S A DATE! 🌹💑✨<br><br>" +
+        "You've just made my day! 💗";
+
+    document.querySelector(".yes").style.display = "none";
+    document.querySelector(".later").style.display = "none";
+
+    createHearts();
+}
+
+
+// HEART CELEBRATION
+
+function createHearts() {
+
+    for (let i = 0; i < 50; i++) {
+
+        let heart = document.createElement("div");
+
+        heart.className = "heart";
+
+        heart.innerHTML = ["❤️","💗","💕","🌹","💖","🥰"][
+            Math.floor(Math.random() * 6)
+        ];
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        heart.style.fontSize =
+            (15 + Math.random() * 25) + "px";
+
+        heart.style.animationDuration =
+            (3 + Math.random() * 4) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 7000);
+    }
+
+}
+
+</script>
+
+</body>
+</html>
